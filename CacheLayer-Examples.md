@@ -1,4 +1,4 @@
-`        public User UserByUserId(string userId)
+        public User UserByUserId(string userId)
         {
             return CacheLayer.Get("User_" + userId, () =>
             {
@@ -12,4 +12,3 @@
 
             }, Utils.CacheExpirationType.Absolute, new TimeSpan(0, 1, 0));
         }
-`
