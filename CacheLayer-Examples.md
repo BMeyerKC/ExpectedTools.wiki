@@ -10,5 +10,5 @@
 
                 return new dbConnection().Single<User>(sql, new { userId });
 
-            }, Utils.CacheExpirationType.Absolute, new TimeSpan(0, 1, 0));
+            }, CacheExpirationType.Absolute, new TimeSpan(0, 1, 0));
         }
