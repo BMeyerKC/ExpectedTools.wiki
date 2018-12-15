@@ -10,4 +10,4 @@ public bool AccountPasswordVerify(int accountId, string testPassword)
 {
      //get stored hashedPassword from database
      return PasswordStorage.VerifyPassword(testPassword, hashedPassword);
-}
+}`
