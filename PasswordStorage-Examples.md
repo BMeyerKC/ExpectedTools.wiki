@@ -1,8 +1,13 @@
-            const string testPassword = "9ddxXgoXCPpvr4Vi";
-            var hashedPassword = PasswordStorage.CreateHash(testPassword);
+using ExpectedTools;
 
+public void AccountAddPassword(string password)
+{
+     var hashedPassword = PasswordStorage.CreateHash(password);
+     //Store hashedPassword in database next to AccountId
+}
 
-            const string testPassword = "Y6uwns7ipyi3Xdfs";
-            var hashedPassword = PasswordStorage.CreateHash(testPassword);
-
-            var passwordIsCorrect = PasswordStorage.VerifyPassword(testPassword, hashedPassword);
+public bool AccountPasswordVerify(int accountId, string testPassword)
+{
+     //get stored hashedPassword from database
+     return PasswordStorage.VerifyPassword(testPassword, hashedPassword);
+}
