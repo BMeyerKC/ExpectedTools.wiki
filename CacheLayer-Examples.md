@@ -1,14 +1,16 @@
-        public User UserByUserId(string userId)
-        {
-            return CacheLayer.Get("User_" + userId, () =>
-            {
-                var sql = @"
-                    select u.*
-                    from Users u
-                    where u.UserId = @userId
-                ";
+     using ExpectedTools;
 
-                return new dbConnection().Single<User>(sql, new { userId });
+     public User UserByUserId(string userId)
+     {
+         return CacheLayer.Get("User_" + userId, () =>
+         {
+             var sql = @"
+                 select u.*
+                 from Users u
+                 where u.UserId = @userId
+             ";
 
-            }, CacheExpirationType.Absolute, new TimeSpan(0, 1, 0));
-        }
+             return new dbConnection().Single<User>(sql, new { userId });
+
+         }, CacheExpirationType.Absolute, new TimeSpan(0, 1, 0));
+     }
